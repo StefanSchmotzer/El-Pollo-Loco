@@ -114,3 +114,7 @@
 - models/collision-manager.class.js: Tasks eingesammelter Münzen und getöteter Gegner werden entfernt
 - models/throwable-objects.class.js: isFinished, Tasks der Flasche nach dem Splash entfernt
 - models/world.class.js: removeFinishedBottles() entfernt fertige Flaschen aus throwableObjects
+
+2026-12-22  Springen auch mit Pfeil nach oben
+- js/game.js: handleKeyDown() setzt JUMP_ONCE auch bei ArrowUp
+- index.html: How to Play zeigt "Space / ↑" für Jump

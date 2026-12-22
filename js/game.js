@@ -60,7 +60,7 @@ function handleKeyDown(code) {
   if (!world || !gameRunning) return;
 
   if (!world.gameWon) {
-    if (code === "Space") keyboard.JUMP_ONCE = true;
+    if (code === "Space" || code === "ArrowUp") keyboard.JUMP_ONCE = true;
     if (code === "KeyD") keyboard.THROW_ONCE = true;
     if (code === "ArrowLeft") keyboard.LEFT = true;
     if (code === "ArrowRight") keyboard.RIGHT = true;
