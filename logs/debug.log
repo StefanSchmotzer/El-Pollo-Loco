@@ -103,3 +103,7 @@
 - js/game.js: hide() blendet auch die Top-10-Tabelle aus
 - style.css: .menu 400px -> 480px (6 Buttons)
 - style.css: .menu img ohne Hintergrund, padding 6px (Desktop und mobil)
+
+2026-12-22  Touch-Buttons rasten bei langem Druck nicht mehr ein
+- js/game.js: bindTouchEvents() aufgeteilt in bindTouchButton() und setTouchKey(); touchcancel lässt die Taste los, Kontextmenü blockiert
+- style.css: .play-buttons img mit -webkit-touch-callout, -webkit-user-drag, user-select und touch-action none

@@ -193,30 +193,36 @@ function removeTasksOfObject(owner) {
  * Binds touch controls for mobile input.
  */
 function bindTouchEvents() {
-  /**
-   * Helper for binding touch buttons.
-   * @param {string} id - Button element ID
-   * @param {string} key - Keyboard state key
-   */
-  const bindBtn = (id, key) => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
+  bindTouchButton("btnLeft", "LEFT");
+  bindTouchButton("btnRight", "RIGHT");
+  bindTouchButton("btnJump", "JUMP_ONCE");
+  bindTouchButton("btnThrow", "THROW_ONCE");
+}
 
-    btn.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      keyboard[key] = true;
-    });
+/**
+ * Connects one touch button with a keyboard state. "touchcancel" also releases the key,
+ * because the browser fires it instead of "touchend" on a long or hard press.
+ * @param {string} buttonId - Button element ID.
+ * @param {string} keyName - Keyboard state key.
+ */
+function bindTouchButton(buttonId, keyName) {
+  const TOUCH_BUTTON = document.getElementById(buttonId);
+  if (!TOUCH_BUTTON) return;
+  TOUCH_BUTTON.addEventListener("touchstart", (event) => setTouchKey(event, keyName, true));
+  ["touchend", "touchcancel"].forEach((eventType) =>
+    TOUCH_BUTTON.addEventListener(eventType, (event) => setTouchKey(event, keyName, false)));
+  TOUCH_BUTTON.addEventListener("contextmenu", (event) => event.preventDefault());
+}
 
-    btn.addEventListener("touchend", (e) => {
-      e.preventDefault();
-      keyboard[key] = false;
-    });
-  };
-
-  bindBtn("btnLeft", "LEFT");
-  bindBtn("btnRight", "RIGHT");
-  bindBtn("btnJump", "JUMP_ONCE");
-  bindBtn("btnThrow", "THROW_ONCE");
+/**
+ * Sets a keyboard state from a touch button and blocks the browser default action.
+ * @param {TouchEvent} event - The touch event.
+ * @param {string} keyName - Keyboard state key.
+ * @param {boolean} isPressed - New state of the key.
+ */
+function setTouchKey(event, keyName, isPressed) {
+  event.preventDefault();
+  keyboard[keyName] = isPressed;
 }
 
 window.addEventListener("resize", checkOrientation);

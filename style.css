@@ -144,6 +144,10 @@ canvas {
     padding: 12px;
     background: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.35) 98%, transparent 100%);
     cursor: pointer;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    touch-action: none;
 }
 
 .action-buttons {
