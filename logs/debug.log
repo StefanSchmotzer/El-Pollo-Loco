@@ -23,3 +23,9 @@
 - models/movable-object.class.js: applyGravity() in updateGravity() ausgelagert (14-Zeilen-Regel), merkt sich previousBottom
 - models/collision-manager.class.js: isStomp() prüft Fallen + vorherige Unterkante über Gegner-Oberkante (Toleranz 10 px)
 - models/collision-manager.class.js: seitlicher Kontakt in der Luft verletzt Pepe jetzt auch
+
+2026-12-22  Restart und Home ohne Neuladen der Seite
+- models/world.class.js: frameId gespeichert, neue Methode stopDrawing() (cancelAnimationFrame)
+- js/game.js: stopCurrentGame() stoppt Zeichnen, Tasks, Sounds und setzt Tastatur zurück
+- js/game.js: startGame() ruft stopCurrentGame() auf (keine parallelen Draw-Loops mehr), removeTasksOfObject(world) entfernt
+- js/game.js: goHome() ohne location.reload(), neue Funktion showStartScreen()

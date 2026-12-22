@@ -32,6 +32,8 @@ class World {
   throwableObjects = [];
   /** @type {number} - Timestamp of the last thrown bottle. */
   lastThrow = 0;
+  /** @type {number} - ID of the current animation frame request. */
+  frameId = 0;
 
   /**
    * Initializes the world, sets up the canvas context and starts the game loops.
@@ -133,7 +135,14 @@ class World {
     this.drawStatusBars();
     this.drawCharacterLayer();
 
-    requestAnimationFrame(() => this.draw());
+    this.frameId = requestAnimationFrame(() => this.draw());
+  }
+
+  /**
+   * Stops the drawing loop of this world.
+   */
+  stopDrawing() {
+    cancelAnimationFrame(this.frameId);
   }
 
   /**

@@ -97,9 +97,9 @@ function init() {
  * Initializes the level, world and audio.
  */
 function startGame() {
+  stopCurrentGame();
   gameRunning = true;
   hideAllOverlays();
-  removeTasksOfObject(world);
   initLevel();
   resetGameState();
 
@@ -250,11 +250,38 @@ function resetGameState() {
   gameTasks = [];
 }
 
-/** 
- * go back to index.html
-*/
+/**
+ * Stops drawing, all game tasks and all sounds of the current game.
+ */
+function stopCurrentGame() {
+  world?.stopDrawing();
+  world = null;
+  gameTasks = [];
+  gameRunning = false;
+  gamePaused = true;
+  menuOpenInGame = false;
+  keyboard = new Keys();
+  isKeyDown = {};
+  stopAllGameSounds();
+}
+
+/**
+ * Leaves the current game and returns to the start screen without reloading the page.
+ */
 function goHome() {
-  window.location.reload();
+  stopCurrentGame();
+  showStartScreen();
+}
+
+/**
+ * Hides all game overlays and shows the start screen with the menu.
+ */
+function showStartScreen() {
+  ["winScreen", "loseScreen", "lyrics", "playButtons"].forEach((id) =>
+    document.getElementById(id).classList.add("d-none"));
+  document.getElementById("startScreen").classList.remove("d-none");
+  document.getElementById("menu").classList.remove("d-none");
+  document.getElementById("btnPause").classList.remove("gamePaused");
 }
 
 /**
