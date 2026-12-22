@@ -342,6 +342,7 @@ function impressum() {
 function hide() {
   document.getElementById("impressum").classList.add("hidden");
   document.getElementById("lyrics").classList.add("d-none");
+  document.getElementById("highscore-board").classList.add("d-none");
 
   if (!gameRunning || gamePaused) {
     document.getElementById("menu").classList.remove("d-none");

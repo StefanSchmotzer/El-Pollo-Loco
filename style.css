@@ -157,7 +157,7 @@ canvas {
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    width: 400px;
+    width: 480px;
     display: flex;
     justify-content: space-between;
 }
@@ -166,8 +166,7 @@ canvas {
     box-sizing: border-box;
     width: 52px;
     height: 52px;
-    padding: 10px;
-    background: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.35) 98%, transparent 100%);
+    padding: 6px;
 }
 
 @media (pointer: coarse) {
@@ -260,7 +259,7 @@ canvas {
     .menu img {
         width: 46px;
         height: 46px;
-        padding: 9px;
+        padding: 6px;
     }
 
     .play-buttons {

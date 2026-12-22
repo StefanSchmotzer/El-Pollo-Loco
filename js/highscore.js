@@ -60,11 +60,36 @@ function submitHighscore(event) {
  */
 function showHighscoreBoard(newEntry) {
   const TABLE_BODY = document.getElementById("highscore-rows");
-  TABLE_BODY.replaceChildren(...loadHighscores().map((entry, index) =>
-    createHighscoreRow(entry, index, entry.name === newEntry?.name && entry.score === newEntry?.score)));
+  TABLE_BODY.replaceChildren(...createHighscoreRows(newEntry));
   ["winScreen", "loseScreen"].forEach((id) => document.getElementById(id).classList.add("d-none"));
   document.getElementById("highscore-board").classList.remove("d-none");
   document.getElementById("menu").classList.remove("d-none");
+}
+
+/**
+ * Creates the rows for the table, or one hint row if the list is empty.
+ * @param {Object|null} newEntry - Entry to highlight, null if none.
+ * @returns {HTMLTableRowElement[]}
+ */
+function createHighscoreRows(newEntry) {
+  const HIGHSCORES = loadHighscores();
+  if (HIGHSCORES.length === 0) return [createHintRow("No entries yet")];
+  return HIGHSCORES.map((entry, index) =>
+    createHighscoreRow(entry, index, entry.name === newEntry?.name && entry.score === newEntry?.score));
+}
+
+/**
+ * Creates one table row with a single cell over all columns.
+ * @param {string} hintText - Text to show.
+ * @returns {HTMLTableRowElement}
+ */
+function createHintRow(hintText) {
+  const TABLE_ROW = document.createElement("tr");
+  const TABLE_CELL = document.createElement("td");
+  TABLE_CELL.colSpan = 4;
+  TABLE_CELL.textContent = hintText;
+  TABLE_ROW.appendChild(TABLE_CELL);
+  return TABLE_ROW;
 }
 
 /**

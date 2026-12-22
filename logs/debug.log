@@ -95,3 +95,11 @@
 - models/world.class.js + index.html: neue Punktwerte (Münze 10, Küken 15, Huhn 20, Bosstreffer 5, Boss 100)
 - style.css: How-to-Tabellen in eigenen dunklen Kästen mit 24px Abstand
 - style.css: .lyrics Hintergrund 5 % transparent, padding 105px 80px 40px (Tabellen kollidierten mit den Menü-Buttons)
+
+2026-12-22  Leaderboard-Button im Menü
+- assets/icons/trophy.png: Pokal-Icon (vom Nutzer geliefert, 64x64)
+- index.html: neuer Menü-Button "Top 10" öffnet showHighscoreBoard(null)
+- js/highscore.js: createHighscoreRows() und createHintRow() ("No entries yet" bei leerer Liste)
+- js/game.js: hide() blendet auch die Top-10-Tabelle aus
+- style.css: .menu 400px -> 480px (6 Buttons)
+- style.css: .menu img ohne Hintergrund, padding 6px (Desktop und mobil)
