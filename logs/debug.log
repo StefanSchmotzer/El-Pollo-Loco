@@ -150,3 +150,61 @@
 
 2026-12-22  .htaccess für Hetzner
 - .htaccess (neu): Cache-Control no-cache für html/js/css/json, max-age 7 Tage für Bilder und Sounds (nur mit mod_headers)
+
+2026-12-22  Weihnachtsversion Schritt 1: XMAS-Button
+- js/christmas.js (neu): christmasMode und toggleChristmasMode()
+- index.html: Skript christmas.js, Button xmas-button im Startbildschirm
+- style.css: .xmas-button rot-weiß gestreift, blinkt per @keyframes xmas-blink alle 3 s; .xmas-active bleibt sichtbar
+- style.css: .xmas-button mit "Arial Black", 2em, font-weight 900, damit die Streifen sichtbar sind
+
+2026-12-22  Weihnachtsversion Schritt 2: Schneefall
+- models/snowfall.class.js (neu): Klasse Snowfall mit 80 Flocken als Game-Task, Schneeschicht pro 6-px-Spalte (Start 3-5 px, wächst je Flocke um 0,4 px bis 16 px)
+- models/world.class.js: Feld snowfall, startSnowfall() bei christmasMode, drawGround() hinter den Weltobjekten, drawFlakes() nach der Figur
+- index.html: Skript snowfall.class.js
+- models/snowfall.class.js: landFlake() erhöht die Spalte um 1 px und die Nachbarn um je 0,5 px über neue Methode addSnow(), damit die Schicht sichtbar wächst
+
+2026-12-22  Weihnachtsversion Schritt 3: Winterlicher Hintergrund
+- js/christmas.js: WINTER_LAYERS, WINTER_IMAGES, applyWinterBackgrounds(), applyWinterImage(), getWinterImage(), createWinterImage(), fillWithMode(); Hintergründe werden einmalig entsättigt und mit bläulich-weißem Schleier versehen
+- models/world.class.js: startSnowfall() -> startChristmasVersion(), ruft zusätzlich applyWinterBackgrounds() auf
+- js/christmas.js: Himmel weniger entsättigt (0,3) mit kühl-blauem Schleier; neue Funktion coverGroundWithSnow() und GROUND_LINE_SHARE färben den Boden unterhalb der Schneefläche hell-weiß
+
+2026-12-22  Weihnachtsversion Schritt 4: Lichterkette
+- models/garland.class.js (neu): Klasse Garland, 4 Bögen mit 24 Birnen (rot, gold, grün, blau), blinkt alle 0,5 s als Game-Task
+- models/world.class.js: Feld garland, Start in startChristmasVersion(), Zeichnen vor den Statusleisten
+- index.html: Skript garland.class.js
+
+2026-12-22  Weihnachtsversion Schritt 5: Mützen
+- assets/img/christmas (neu): santa-hat.png, reindeer-hat.png, elf-hat.png (Flaticon, aus Download)
+- js/christmas.js: HAT_IMAGES, HEAD_POSITIONS, createHatImage(), putOnChristmasHats(), getEnemyHat(), drawChristmasHat(), getHeadTop(), findHeadTop(), findTopRow(), getVisibleColumns(); Mütze sitzt auf dem obersten sichtbaren Pixel jedes Einzelbilds
+- models/world.class.js: putOnChristmasHats() in startChristmasVersion(), drawChristmasHat() in addToMap()
+- js/christmas.js: HEAD_REFERENCES und useHeadReference(): Schlafbilder von Pepe nutzen die Kopfposition des ersten Schlafbilds (Z-Buchstaben störten); Boss-Mütze sink 0,45; Küken-Mütze widthShare 0,6
+
+2026-12-22  Weihnachtsversion Schritt 6: Schneeflocken statt Coins
+- assets/img/christmas/snowflake.png (neu, Flaticon, aus Download)
+- js/christmas.js: createHatImage() -> loadChristmasImage(); neu SNOWFLAKE_IMAGE, SNOWFLAKE_FRAMES, createCoinFrame(), paintSnowflakeFrames(), paintSnowflake(), turnCoinsIntoSnowflakes(); Coins wechseln zwischen normaler und leuchtender Schneeflocke
+- models/world.class.js: turnCoinsIntoSnowflakes() in startChristmasVersion()
+
+2026-12-22  Weihnachtsversion Schritt 7: Deko
+- assets/img/christmas (neu): tree-pair, tree, tree-snow, snowman, gift-pile, gift-green, gift-pink, gift-box, stocking (Flaticon, aus Download)
+- models/decoration.class.js (neu): Klasse Decoration, steht leicht im Schnee
+- js/christmas.js: CHRISTMAS_FOLDER, DECORATION_LAYOUT (12 Teile), STOCKING_IMAGE, createDecorations()
+- models/garland.class.js: stockingPositions, stockingImage, Konstruktor mit Socke, drawStockings()
+- models/world.class.js: Feld decorations, createDecorations() in startChristmasVersion(), Deko vor dem Bodenschnee zeichnen, Garland mit STOCKING_IMAGE
+- index.html: Skript decoration.class.js
+
+2026-12-22  Weihnachtsversion Schritt 8: Musik
+- assets/audio/christmas-music.mp3 und christmas-boss.mp3 (neu, aus mainwintermusic.flac und christmasboss.wav, 128 kbit/s)
+- models/sounds.class.js: Konstruktor aufgeteilt in createEffectSounds(), createEventSounds(), createMusic(); DESERT_/CHRISTMAS_-Musik, MUSIC und BOSS_MUSIC zeigen auf die aktive Musik; neue Methode useChristmasMusic()
+- js/christmas.js: toggleChristmasMode() ruft sounds.useChristmasMusic() auf
+- assets/img/christmas/pudding-hat.png (neu, Flaticon, aus Download)
+- js/christmas.js: Pepes Mütze gespiegelt, um 40° gekippt und auf die Sombrero-Krone versetzt (flip, angle, offsetX/offsetY); Boss ohne Mütze; Hühner und Küken bekommen zufällig eine von vier Mützen (CHICKEN_HATS, STRAIGHT_HAT); isWearerDead(): tote Figuren ohne Mütze
+- js/christmas.js: Pepe trägt die Nikolausmütze statt des Sombreros: takeOffSombrero(), swapWhenLoaded(), getHatlessSprite(), createHatlessSprite(), eraseSombreroPixels(), isSombreroPixel() erzeugen einmalig Kopien ohne Sombrero (außer Sterbebilder); Mütze richtet sich am Haaransatz aus (anchor "hair", isHairPixel(), isVisiblePixel(), isSpriteReady()); HEAD_REFERENCES und useHeadReference() entfernt
+- js/christmas.js: Sombrero-Entfernung verfeinert: Farbton-Prüfung (getPixelColor(), isSombreroPixel(), isBrimEdgePixel()), zweite Zone bis zu den Schultern nur für gelbe Krempe und graue Kante, Schmerzbilder nutzen das erste Schmerzbild als Maske (whenLoaded(), createSpriteContext(), SPRITE_SIZE); Mütze etwas höher (offsetY 0)
+- js/christmas.js, models/snowfall.class.js: const-Namen auf mindestens zwei Wörter umbenannt (Namensregel)
+- js/christmas.js: Pepes Mütze 30 px nach links (offsetX -0,27) und 17 px nach unten (offsetY 0,057)
+- js/christmas.js: Verschiebung von Pepes Mütze halbiert: 15 px nach links (offsetX -0,145) und 8,5 px nach unten (offsetY 0,0285)
+- models/garland.class.js, models/collision-manager.class.js: Lichterkette startet ohne Socken, jedes getötete Huhn/Küken hängt eine Socke dazu (max. 12 Plätze)
+- models/garland.class.js: Lichterkette hängt tiefer (Höhe Coin-Balken, ab x 170), 12 Sockenplätze gleichmäßig von links nach rechts
+- models/garland.class.js: Lichterkette wieder bis zum linken Rand (läuft hinter den Balken), Sockenplätze bleiben ab x 170
+- README.md: Easter Egg (Weihnachtsversion) beschrieben, Projektstruktur und Credits ergänzt, Demo-Link auf elpolloloco.stefan-schmotzer.de, Notes (Punkte/Highscore) und Pfeil hoch zum Springen aktualisiert
+- README.md: Projektstruktur um .htaccess, manifest.json und App-Icons ergänzt, christmas/ ans Ende sortiert

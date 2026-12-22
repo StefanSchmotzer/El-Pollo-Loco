@@ -454,6 +454,37 @@ canvas {
 }
 
 /* Utility class: must stay at the end of the file so it overrides all single-class rules */
+/* Hidden easter egg: candy cane striped text that flashes up every 3 seconds */
+.xmas-button {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    padding: 0;
+    border: none;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 2em;
+    font-weight: 900;
+    cursor: pointer;
+    color: transparent;
+    background: repeating-linear-gradient(-45deg, #d42426 0 6px, #ffffff 6px 12px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px #8b0000;
+    animation: xmas-blink 3s infinite;
+}
+
+/* Active Christmas version: XMAS stays visible as feedback */
+.xmas-button.xmas-active {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes xmas-blink {
+    0%, 86% { opacity: 0; }
+    90%, 96% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
 .d-none {
     display: none;
 }

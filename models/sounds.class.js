@@ -68,7 +68,19 @@ class Beeper {
  * A central registry in the game for all sounds.
  */
 class Sounds {
+  /**
+   * Loads all sounds and starts with the music of the normal game.
+   */
   constructor() {
+    this.createEffectSounds();
+    this.createEventSounds();
+    this.createMusic();
+  }
+
+  /**
+   * Creates the sounds of Pepe and the enemies.
+   */
+  createEffectSounds() {
     this.WALK = new Sound('assets/audio/walk.mp3', 0.6, true);
     this.JUMP = new Sound('assets/audio/jump.mp3', 1, false);
     this.THROW = new Sound('assets/audio/throw_bottle.mp3', 1, false);
@@ -77,8 +89,12 @@ class Sounds {
     this.BOSS_HURT = new Sound('assets/audio/boss-hurt.mp3', 1, false);
     this.DEAD = new Sound('assets/audio/enemy-hurt.mp3', 1, false);
     this.COIN = new Sound('assets/audio/coin.mp3', 0.1, false);
-    this.MUSIC = new Sound('assets/audio/pwlpl-moonlit-dreamy-ranchera-ballad-slow-68-mariachi-romance-596244.mp3', 0.2, true);
-    this.BOSS_MUSIC = new Sound('assets/audio/davidgallie-final-boss-483043.mp3', 0.5, true);
+  }
+
+  /**
+   * Creates the sounds for game events like pickups, win, lose and sleeping.
+   */
+  createEventSounds() {
     this.SCARED_BOSS = new Sound('assets/audio/scared-rooster.mp3', 0.7, true);
     this.BOTTLE = new Sound('assets/audio/bottle.mp3', 0.3, false);
     this.CHICK_DEAD = new Sound('assets/audio/chicken-dead.mp3', 0.3, false);
@@ -86,6 +102,30 @@ class Sounds {
     this.LOSE = new Sound('assets/audio/lose.mp3', 1, false);
     this.SNORE = new Sound('assets/audio/snoring.mp3', 0.5, true);
     this.COUNT_TICK = new Beeper();
+  }
+
+  /**
+   * Creates the music of the normal game and of the Christmas version.
+   * MUSIC and BOSS_MUSIC point to the tracks in use.
+   */
+  createMusic() {
+    this.DESERT_MUSIC = new Sound('assets/audio/pwlpl-moonlit-dreamy-ranchera-ballad-slow-68-mariachi-romance-596244.mp3', 0.2, true);
+    this.DESERT_BOSS_MUSIC = new Sound('assets/audio/davidgallie-final-boss-483043.mp3', 0.5, true);
+    this.CHRISTMAS_MUSIC = new Sound('assets/audio/christmas-music.mp3', 0.26, true);
+    this.CHRISTMAS_BOSS_MUSIC = new Sound('assets/audio/christmas-boss.mp3', 1, true);
+    this.MUSIC = this.DESERT_MUSIC;
+    this.BOSS_MUSIC = this.DESERT_BOSS_MUSIC;
+  }
+
+  /**
+   * Switches between the music of the normal game and of the Christmas version.
+   * The rest of the game keeps using MUSIC and BOSS_MUSIC and needs no changes.
+   * @param {boolean} isChristmas - True for the Christmas music.
+   */
+  useChristmasMusic(isChristmas) {
+    this.stopAll();
+    this.MUSIC = isChristmas ? this.CHRISTMAS_MUSIC : this.DESERT_MUSIC;
+    this.BOSS_MUSIC = isChristmas ? this.CHRISTMAS_BOSS_MUSIC : this.DESERT_BOSS_MUSIC;
   }
 
   /**

@@ -116,6 +116,7 @@ class CollisionManager {
    */
   executeEnemyKill(enemy, shouldJump) {
     enemy.isDead = true;
+    this.world.garland?.addStocking();
     if (shouldJump) this.world.character.speedY = 12;
     this.rewardKill(enemy);
     addDelayedTask(enemy, () => this.removeEnemy(enemy), 500);

@@ -62,6 +62,12 @@ class World {
   endScreenStart = 0;
   /** @type {number} - Played seconds stored for the highscore. */
   finalSeconds = 0;
+  /** @type {Snowfall|null} - Snow of the Christmas version, null in the normal game. */
+  snowfall = null;
+  /** @type {Garland|null} - Fairy lights of the Christmas version, null in the normal game. */
+  garland = null;
+  /** @type {Decoration[]} - Ground decoration of the Christmas version, empty in the normal game. */
+  decorations = [];
 
   /**
    * Initializes the world, sets up the canvas context and starts the game loops.
@@ -125,7 +131,22 @@ class World {
     this.level.coins.forEach((coin) => coin.animate());
     this.level.clouds.forEach((cloud) => cloud.animate());
     this.startPlayTimer();
-}
+    if (christmasMode) this.startChristmasVersion();
+  }
+
+  /**
+   * Starts the Christmas version: winter backgrounds and snowfall.
+   */
+  startChristmasVersion() {
+    applyWinterBackgrounds(this.level.backgrounds);
+    this.snowfall = new Snowfall(this);
+    this.snowfall.start();
+    this.garland = new Garland(this.canvas.width, STOCKING_IMAGE);
+    this.garland.start();
+    putOnChristmasHats(this);
+    turnCoinsIntoSnowflakes(this.level.coins);
+    this.decorations = createDecorations();
+  }
 
   /**
    * Starts counting the played time. Paused time is not counted,
@@ -263,8 +284,10 @@ class World {
 
     this.drawBackgroundLayers();
     this.drawWorldObjects();
+    this.garland?.draw(this.ctx);
     this.drawStatusBars();
     this.drawCharacterLayer();
+    this.snowfall?.drawFlakes(this.ctx);
 
     this.frameId = requestAnimationFrame(() => this.draw());
   }
@@ -289,6 +312,8 @@ class World {
    */
   drawWorldObjects() {
     this.ctx.translate(this.camera_x, 0);
+    this.addObjectsToMap(this.decorations);
+    this.snowfall?.drawGround(this.ctx);
     this.addObjectsToMap(this.level.coins);
     this.addObjectsToMap(this.level.bottles);
     this.addObjectsToMap(this.level.enemies);
@@ -420,6 +445,7 @@ class World {
       this.flipImage(mo);
     }
     mo.draw(this.ctx);
+    if (mo.christmasHat) drawChristmasHat(this.ctx, mo);
     if (mo.otherDirection) {
       this.flipImageBack(mo);
     }
