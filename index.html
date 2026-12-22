@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./assets/icons/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="./assets/icons/favicon-chicken.png" type="image/png" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icons/app-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pollo Loco" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#351004" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="impressum.css" />
     <title>El Pollo Loco</title>
@@ -145,7 +152,7 @@
           <img class="button" src="./assets/icons/trophy.png" alt="Leaderboard" />
           <span>Top 10</span>
         </div>
-        <div class="button-item" onclick="toggleFullscreen()" >
+        <div id="fullscreen-button" class="button-item" onclick="toggleFullscreen()" >
           <img class="button" src="./assets/icons/full-screen.png" alt="Fullscreen" />
           <span>Fullscreen</span>
         </div>

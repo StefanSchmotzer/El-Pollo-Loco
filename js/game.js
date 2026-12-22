@@ -87,6 +87,15 @@ window.addEventListener("keyup", (e) => {
 function init() {
   updateSoundButton();
   bindTouchEvents();
+  hideUnsupportedFullscreen();
+}
+
+/**
+ * Hides the fullscreen button on devices without fullscreen support (e.g. iPhone).
+ */
+function hideUnsupportedFullscreen() {
+  if (document.fullscreenEnabled) return;
+  document.getElementById("fullscreen-button").classList.add("d-none");
 }
 
 /**
