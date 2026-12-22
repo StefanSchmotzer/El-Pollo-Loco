@@ -36,6 +36,12 @@ class Character extends MovableObject {
     /** @type {number} */
     animationFrameIndex = 0;
 
+    /** @type {number} - Knockback steps left after a hit. */
+    knockbackSteps = 0;
+
+    /** @type {number} - Horizontal distance per knockback step. */
+    knockbackSpeed = 0;
+
     /** @type {string[]} */
     IMAGES_WALKING = [
         "assets/img/2_character_pepe/2_walk/W-21.png",
@@ -222,16 +228,20 @@ class Character extends MovableObject {
     }
     
     /**
-     * Applies a horizontal knockback effect.
+     * Starts a horizontal knockback; it runs in updateKnockback().
      */
     applyKnockback() {
-        const knockbackSpeed = this.otherDirection ? 15 : -15;
-        let count = 0;
-        const interval = setInterval(() => {
-            if (this.x + knockbackSpeed > 50) this.x += knockbackSpeed;
-            count++;
-            if (count > 5 || this.x < 0) clearInterval(interval);
-        }, 15);
+        this.knockbackSteps = 6;
+        this.knockbackSpeed = this.otherDirection ? 15 : -15;
+    }
+
+    /**
+     * Moves the character one knockback step per tick until all steps are done.
+     */
+    updateKnockback() {
+        if (this.knockbackSteps <= 0) return;
+        this.knockbackSteps--;
+        if (this.x + this.knockbackSpeed > 50) this.x += this.knockbackSpeed;
     }
     
     /**
@@ -243,6 +253,7 @@ class Character extends MovableObject {
             this.manageWalkingSound();
             this.handleMovementInput();
             this.handleJumpInput();
+            this.updateKnockback();
             this.world.camera_x = -this.x + 50;
         }, 15);
     }

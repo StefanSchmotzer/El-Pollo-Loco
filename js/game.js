@@ -196,6 +196,24 @@ function removeTasksOfObject(owner) {
 }
 
 /**
+ * Runs an action once after the given game time. Paused time does not count,
+ * because the delay is counted in engine ticks.
+ * @param {object} owner - Object owning the task.
+ * @param {Function} action - Function to run once.
+ * @param {number} delay - Delay in milliseconds of game time.
+ */
+function addDelayedTask(owner, action, delay) {
+  let remainingTicks = Math.ceil(delay / (1000 / 60));
+  const DELAYED_TASK = { owner, interval: 0, lastRun: 0 };
+  DELAYED_TASK.action = () => {
+    if (--remainingTicks > 0) return;
+    gameTasks = gameTasks.filter((task) => task !== DELAYED_TASK);
+    action();
+  };
+  gameTasks.push(DELAYED_TASK);
+}
+
+/**
  * Binds touch controls for mobile input.
  */
 function bindTouchEvents() {

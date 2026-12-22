@@ -118,3 +118,9 @@
 2026-12-22  Springen auch mit Pfeil nach oben
 - js/game.js: handleKeyDown() setzt JUMP_ONCE auch bei ArrowUp
 - index.html: How to Play zeigt "Space / ↑" für Jump
+
+2026-12-22  Eigene Timer in die Game-Engine verlegt (Pause wirkt auf alles)
+- js/game.js: neue Funktion addDelayedTask() (einmalige Verzögerung in Engine-Ticks)
+- models/throwable-objects.class.js: Flug, Rotation und Splash als Game-Tasks (moveInFlight()), startFlightMovement()/startRotation() entfernt, Splash zeigt alle 6 Bilder
+- models/character.class.js: Rückstoß über knockbackSteps/knockbackSpeed und updateKnockback() im moving-Task
+- models/collision-manager.class.js: getötete Gegner über addDelayedTask() und removeEnemy() entfernt

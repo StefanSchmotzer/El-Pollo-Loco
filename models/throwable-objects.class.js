@@ -60,20 +60,18 @@ class ThrowableObject extends MovableObject {
     this.speedY = 15;
     if (sounds.THROW) sounds.THROW.play();
     this.applyGravity();
-    this.startFlightMovement();
-    this.startRotation();
+    addGameTask(this, () => this.moveInFlight(), 15);
+    addGameTask(this, () => this.playAnimation(this.IMAGES_BOTTLE), 75);
   }
 
   /**
-   * Manages horizontal movement during flight.
+   * Moves the bottle one step forward and checks for the ground.
    */
-  startFlightMovement() {
-    this.accelerationInterval = setInterval(() => {
-      this.lastX = this.x;
-      this.lastY = this.y;
-      this.x += this.otherDirection ? -15 : 15;
-      this.checkGroundHit();
-    }, 15);
+  moveInFlight() {
+    this.lastX = this.x;
+    this.lastY = this.y;
+    this.x += this.otherDirection ? -15 : 15;
+    this.checkGroundHit();
   }
 
   /**
@@ -83,15 +81,6 @@ class ThrowableObject extends MovableObject {
     if (this.y < this.groundY) return;
     this.y = this.groundY;
     this.splash();
-  }
-
-  /**
-   * Starts the rotation animation for the flying bottle.
-   */
-  startRotation() {
-    this.rotationInterval = setInterval(() => {
-      this.playAnimation(this.IMAGES_BOTTLE);
-    }, 75);
   }
 
   /**
@@ -105,24 +94,23 @@ class ThrowableObject extends MovableObject {
   }
 
   /**
-   * Stops sound and flight intervals.
+   * Plays the splash sound and stops all flight tasks (movement, rotation, gravity).
    */
   stopFlightLogic() {
     if (sounds.SPLASH) sounds.SPLASH.play();
     this.speedY = 0;
     this.acceleration = 0;
-    clearInterval(this.accelerationInterval);
-    clearInterval(this.rotationInterval);
+    removeTasksOfObject(this);
   }
 
   /**
-   * Executes the splash animation frames.
+   * Plays the splash animation frame by frame.
    */
   playSplashSequence() {
     this.loadImage(this.IMAGES_SPLASH[0]);
     this.splashFrameCount = 0;
-    this.splashInterval = setInterval(() => {
-      this.playAnimation(this.IMAGES_SPLASH);
+    addGameTask(this, () => {
+      this.playAnimation(this.IMAGES_SPLASH, 20);
       this.checkSplashEnd();
     }, 50);
   }
@@ -133,7 +121,6 @@ class ThrowableObject extends MovableObject {
   checkSplashEnd() {
     this.splashFrameCount++;
     if (this.splashFrameCount >= this.IMAGES_SPLASH.length) {
-      clearInterval(this.splashInterval);
       this.opacity = 0;
       this.isFinished = true;
       removeTasksOfObject(this);

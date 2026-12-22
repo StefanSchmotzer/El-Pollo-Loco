@@ -118,11 +118,17 @@ class CollisionManager {
     enemy.isDead = true;
     if (shouldJump) this.world.character.speedY = 12;
     this.rewardKill(enemy);
-    setTimeout(() => {
-      let index = this.world.level.enemies.indexOf(enemy);
-      if (index > -1) this.world.level.enemies.splice(index, 1);
-      removeTasksOfObject(enemy);
-    }, 500);
+    addDelayedTask(enemy, () => this.removeEnemy(enemy), 500);
+  }
+
+  /**
+   * Removes a killed enemy from the level and stops all of its tasks.
+   * @param {MovableObject} enemy - The killed enemy.
+   */
+  removeEnemy(enemy) {
+    let enemyIndex = this.world.level.enemies.indexOf(enemy);
+    if (enemyIndex > -1) this.world.level.enemies.splice(enemyIndex, 1);
+    removeTasksOfObject(enemy);
   }
 
   /**
