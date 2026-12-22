@@ -39,6 +39,32 @@ class Sound {
 }
 
 /**
+ * Creates a short arcade beep with the Web Audio API for the score count.
+ */
+class Beeper {
+  /** @type {AudioContext|null} */
+  audioContext = null;
+
+  /**
+   * Plays one short square-wave beep.
+   */
+  playTick() {
+    if (!music) return;
+    if (!this.audioContext) this.audioContext = new AudioContext();
+    let startTime = this.audioContext.currentTime;
+    let oscillatorNode = this.audioContext.createOscillator();
+    let gainNode = this.audioContext.createGain();
+    oscillatorNode.type = 'square';
+    oscillatorNode.frequency.value = 880;
+    gainNode.gain.setValueAtTime(0.05, startTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + 0.04);
+    oscillatorNode.connect(gainNode).connect(this.audioContext.destination);
+    oscillatorNode.start(startTime);
+    oscillatorNode.stop(startTime + 0.05);
+  }
+}
+
+/**
  * A central registry in the game for all sounds.
  */
 class Sounds {
@@ -59,6 +85,7 @@ class Sounds {
     this.WIN = new Sound('assets/audio/win.mp3', 0.8, false);
     this.LOSE = new Sound('assets/audio/lose.mp3', 1, false);
     this.SNORE = new Sound('assets/audio/snoring.mp3', 0.5, true);
+    this.COUNT_TICK = new Beeper();
   }
 
   /**

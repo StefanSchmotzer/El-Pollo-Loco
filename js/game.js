@@ -45,6 +45,7 @@ let menuOpenInGame = false;
  * Prevents repeated triggers while a key is held.
  */
 window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
   if (!isKeyDown[e.code]) handleKeyDown(e.code);
   isKeyDown[e.code] = true;
 });
@@ -234,7 +235,7 @@ function checkOrientation() {
  * Hides all overlay screens and shows in-game UI.
  */
 function hideAllOverlays() {
-  const overlays = ["startScreen", "winScreen", "loseScreen", "lyrics", "menu"];
+  const overlays = ["startScreen", "winScreen", "loseScreen", "highscore-board", "lyrics", "menu"];
   overlays.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.classList.add("d-none");
@@ -276,7 +277,7 @@ function goHome() {
  * Hides all game overlays and shows the start screen with the menu.
  */
 function showStartScreen() {
-  ["winScreen", "loseScreen", "lyrics", "playButtons"].forEach((id) =>
+  ["winScreen", "loseScreen", "highscore-board", "lyrics", "playButtons"].forEach((id) =>
     document.getElementById(id).classList.add("d-none"));
   document.getElementById("startScreen").classList.remove("d-none");
   document.getElementById("menu").classList.remove("d-none");

@@ -62,3 +62,36 @@
 - style.css: Basisregeln .menu und .menu img vor die Media-Queries verschoben (Mobile-Regeln wurden bisher überschrieben)
 - style.css: .menu-toggle background-color transparent
 - style.css: width 300px aus der Mobile-Media-Query für .menu entfernt (Beschriftungen überlappten)
+
+2026-12-22  Punkte und Spielzeit
+- models/world.class.js: SCORE_POINTS (Münze 5, Küken 10, Huhn 15, Boss 50, Zeitbonus 500 - 2/s)
+- models/world.class.js: score, playTime, startPlayTimer(), updatePlayTime() (pausiert mit dem Spiel), addPoints(), getTimeBonus(), finishScore()
+- models/world.class.js: drawScoreDisplay(), drawOutlinedText(), formatPlayTime() zeigen Score und Zeit im Spiel unter den Statusleisten
+- models/collision-manager.class.js: Münzen geben Punkte, neue Methode rewardKill() (Sound + Punkte), executeEnemyKill() gekürzt
+- index.html: output#final-score für das Endergebnis
+- js/game.js: showFinalScore(), final-score in hideAllOverlays() und showStartScreen()
+- style.css: .final-score
+- style.css: Touch- und Menü-Buttons größer mit mehr padding (~20 %), damit border-radius die Icon-Ecken nicht mehr abschneidet
+- style.css: .play-buttons img und .menu img: border-radius + background-color durch radial-gradient-Kreis ersetzt (border-radius hat das Icon selbst rund beschnitten)
+- Endergebnis-Einblendung unten wieder entfernt (output#final-score, showFinalScore(), .final-score, finishScore())
+- models/world.class.js: Bonus-Zählung nach Sieg: startBonusCount(), updateBonusCount() (im Draw-Loop, alle 30 ms), finishBonusCount(), showWinScreen()
+- models/world.class.js: HUD zeigt nur noch die Werte ohne "Score:"/"Time:"
+- models/sounds.class.js: neue Klasse Beeper (Web Audio Piepton), Sounds.COUNT_TICK
+
+2026-12-22  HUD oben, Ergebnis mittig, Top-10-Highscore (localStorage)
+- models/world.class.js: Score oben zwischen Health-Balken und Zahnrad, Zeit auf der anderen Seite (drawTopValues())
+- models/world.class.js: Zusammenzählen mittig im Bild (drawResultPanel()), showWinScreen() ersetzt durch showEndScreen() + updateEndScreen() (2 s Endbild, dann Highscore, über den Draw-Loop getimt)
+- models/world.class.js: executeLoseSequence() zeigt Menü erst mit der Tabelle, finalSeconds für die Tabelle
+- js/highscore.js (neu): loadHighscores(), isTopTenScore(), openHighscore(), submitHighscore(), showHighscoreBoard(), createHighscoreRow(), formatSeconds()
+- index.html: dialog#name-dialog (Namenseingabe), section#highscore-board (Top-10-Tabelle), Script eingebunden
+- js/game.js: Tastatur-Shortcuts werden beim Tippen in ein Eingabefeld ignoriert, highscore-board in den Overlay-Listen
+- style.css: .highscore-board, .new-entry, .name-dialog, .save-button
+- models/world.class.js: Score/Zeit oben nur bei laufendem Spiel (überlappten sonst die Menü-Buttons)
+- models/world.class.js: SCORE_POINTS.bossHit = 10
+- models/collision-manager.class.js: neue Methode handleBottleHit() (10 Punkte pro Flaschentreffer am lebenden Boss), checkProjectileCollisions() gekürzt
+- index.html: Punkte-Tabelle bei How to Play
+- style.css: .lyrics table width 45 % (beide Tabellen nebeneinander)
+- localStorage: Test-Highscore gelöscht
+- models/world.class.js + index.html: neue Punktwerte (Münze 10, Küken 15, Huhn 20, Bosstreffer 5, Boss 100)
+- style.css: How-to-Tabellen in eigenen dunklen Kästen mit 24px Abstand
+- style.css: .lyrics Hintergrund 5 % transparent, padding 105px 80px 40px (Tabellen kollidierten mit den Menü-Buttons)

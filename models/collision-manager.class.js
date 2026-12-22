@@ -47,18 +47,27 @@ class CollisionManager {
   checkProjectileCollisions() {
     this.world.throwableObjects.forEach((bottle) => {
       this.world.level.enemies.forEach((enemy) => {
-        if (bottle.isCollidingSwept(enemy) && !bottle.hasSplashed) {
-          if (enemy instanceof Boss) {
-            bottle.splash();
-            enemy.hit();
-            this.world.bossStatusBar.setPercentage(enemy.energy);
-          } else if (!enemy.isDead) {
-            bottle.splash();
-            this.executeEnemyKill(enemy, false);
-          }
-        }
+        if (bottle.isCollidingSwept(enemy) && !bottle.hasSplashed) this.handleBottleHit(bottle, enemy);
       });
     });
+  }
+
+  /**
+   * Lets the bottle burst and damages the boss or kills a chicken.
+   * A boss hit gives points only while the boss is still alive.
+   * @param {ThrowableObject} bottle - The thrown bottle.
+   * @param {MovableObject} enemy - The hit enemy.
+   */
+  handleBottleHit(bottle, enemy) {
+    if (enemy instanceof Boss) {
+      bottle.splash();
+      if (!enemy.isDead()) this.world.addPoints(SCORE_POINTS.bossHit);
+      enemy.hit();
+      this.world.bossStatusBar.setPercentage(enemy.energy);
+    } else if (!enemy.isDead) {
+      bottle.splash();
+      this.executeEnemyKill(enemy, false);
+    }
   }
 
   /**
@@ -107,22 +116,26 @@ class CollisionManager {
    */
   executeEnemyKill(enemy, shouldJump) {
     enemy.isDead = true;
-    if (shouldJump) {
-      this.world.character.speedY = 12;
-    }
-    
-    if (enemy instanceof Chickensmall) {
-      sounds.CHICK_DEAD.play();
-    } else {
-      sounds.DEAD.play();
-    }
-
+    if (shouldJump) this.world.character.speedY = 12;
+    this.rewardKill(enemy);
     setTimeout(() => {
       let index = this.world.level.enemies.indexOf(enemy);
-      if (index > -1) {
-        this.world.level.enemies.splice(index, 1);
-      }
+      if (index > -1) this.world.level.enemies.splice(index, 1);
     }, 500);
+  }
+
+  /**
+   * Plays the kill sound and adds the points for the killed enemy.
+   * @param {MovableObject} enemy - The killed enemy.
+   */
+  rewardKill(enemy) {
+    if (enemy instanceof Chickensmall) {
+      sounds.CHICK_DEAD.play();
+      this.world.addPoints(SCORE_POINTS.chick);
+    } else {
+      sounds.DEAD.play();
+      this.world.addPoints(SCORE_POINTS.chicken);
+    }
   }
 
   /**
@@ -134,6 +147,7 @@ class CollisionManager {
       if (this.world.character.isColliding(coin)) {
         this.world.character.collectCoin();
         sounds.COIN.play();
+        this.world.addPoints(SCORE_POINTS.coin);
         this.world.coinsStatusBar.setPercentage(this.world.character.coinsCount);
         this.world.level.coins.splice(index, 1);
       }

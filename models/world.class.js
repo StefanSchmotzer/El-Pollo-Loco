@@ -1,4 +1,10 @@
 /**
+ * Points for every scoring event and the time bonus settings.
+ * @type {{coin: number, chick: number, chicken: number, bossHit: number, boss: number, timeBonus: number, secondPenalty: number}}
+ */
+const SCORE_POINTS = { coin: 10, chick: 15, chicken: 20, bossHit: 5, boss: 100, timeBonus: 500, secondPenalty: 2 };
+
+/**
  * The World class represents the main game engine, handling rendering, 
  * collisions, and game state transitions.
  */
@@ -34,6 +40,28 @@ class World {
   lastThrow = 0;
   /** @type {number} - ID of the current animation frame request. */
   frameId = 0;
+  /** @type {number} - Points collected in the current game. */
+  score = 0;
+  /** @type {number} - Played time in milliseconds (pauses excluded). */
+  playTime = 0;
+  /** @type {number} - Timestamp of the last timer tick. */
+  lastTimerTick = 0;
+  /** @type {boolean} - True while the time bonus is counted after a win. */
+  isCounting = false;
+  /** @type {number} - Seconds left in the bonus count. */
+  countSeconds = 0;
+  /** @type {number} - Seconds at the start of the bonus count. */
+  countStartSeconds = 0;
+  /** @type {number} - Score before the time bonus is added. */
+  countBaseScore = 0;
+  /** @type {number} - Time bonus added during the count. */
+  countBonus = 0;
+  /** @type {number} - Timestamp of the last count step. */
+  lastCountStep = 0;
+  /** @type {number} - Timestamp when the end screen appeared, 0 if none. */
+  endScreenStart = 0;
+  /** @type {number} - Played seconds stored for the highscore. */
+  finalSeconds = 0;
 
   /**
    * Initializes the world, sets up the canvas context and starts the game loops.
@@ -88,7 +116,100 @@ class World {
     this.level.enemies.forEach((enemy) => enemy.animate());
     this.level.coins.forEach((coin) => coin.animate());
     this.level.clouds.forEach((cloud) => cloud.animate());
+    this.startPlayTimer();
 }
+
+  /**
+   * Starts counting the played time. Paused time is not counted,
+   * because the engine skips all tasks while the game is paused.
+   */
+  startPlayTimer() {
+    this.lastTimerTick = performance.now();
+    addGameTask(this, () => this.updatePlayTime(), 100);
+  }
+
+  /**
+   * Adds the time since the last tick. The cap ignores the gap after a pause.
+   */
+  updatePlayTime() {
+    let currentTime = performance.now();
+    this.playTime += Math.min(currentTime - this.lastTimerTick, 200);
+    this.lastTimerTick = currentTime;
+  }
+
+  /**
+   * Adds points to the current score.
+   * @param {number} points - Points to add.
+   */
+  addPoints(points) {
+    this.score += points;
+  }
+
+  /**
+   * 500 points at 0 seconds, minus 2 points per second, never below 0.
+   * @returns {number} The time bonus.
+   */
+  getTimeBonus() {
+    let playedSeconds = Math.floor(this.playTime / 1000);
+    return Math.max(0, SCORE_POINTS.timeBonus - playedSeconds * SCORE_POINTS.secondPenalty);
+  }
+
+  /**
+   * Starts the bonus count: the played time runs down to 0 while the time bonus is added.
+   */
+  startBonusCount() {
+    this.addPoints(SCORE_POINTS.boss);
+    this.countBonus = this.getTimeBonus();
+    this.countBaseScore = this.score;
+    this.countSeconds = Math.floor(this.playTime / 1000);
+    this.countStartSeconds = this.countSeconds;
+    this.finalSeconds = this.countSeconds;
+    this.isCounting = true;
+  }
+
+  /**
+   * Runs one count step every 30 ms. Called by the draw loop,
+   * because the game tasks are stopped after the win.
+   */
+  updateBonusCount() {
+    if (!this.isCounting || performance.now() - this.lastCountStep < 30) return;
+    this.lastCountStep = performance.now();
+    if (this.countSeconds <= 0) return this.finishBonusCount();
+    this.countSeconds--;
+    this.playTime = this.countSeconds * 1000;
+    let countProgress = 1 - this.countSeconds / this.countStartSeconds;
+    this.score = this.countBaseScore + Math.round(this.countBonus * countProgress);
+    sounds.COUNT_TICK.playTick();
+  }
+
+  /**
+   * Ends the count with the exact final score and shows the win screen.
+   */
+  finishBonusCount() {
+    this.isCounting = false;
+    this.score = this.countBaseScore + this.countBonus;
+    sounds.COIN.playFromStart();
+    this.showEndScreen('winScreen');
+  }
+
+  /**
+   * Shows the win or lose picture; the highscore follows after 2 seconds.
+   * @param {string} screenId - Id of the end screen to show.
+   */
+  showEndScreen(screenId) {
+    document.getElementById(screenId).classList.remove('d-none');
+    this.endScreenStart = performance.now();
+  }
+
+  /**
+   * Opens the highscore 2 seconds after the end screen appeared. Called by the draw loop,
+   * so it stops automatically when the player leaves the game.
+   */
+  updateEndScreen() {
+    if (!this.endScreenStart || performance.now() - this.endScreenStart < 2000) return;
+    this.endScreenStart = 0;
+    openHighscore(this.score, this.finalSeconds);
+  }
 
   /**
    * Checks if the throw key is pressed and validates timing/bottle count.
@@ -129,6 +250,8 @@ class World {
    */
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.updateBonusCount();
+    this.updateEndScreen();
 
     this.drawBackgroundLayers();
     this.drawWorldObjects();
@@ -166,7 +289,7 @@ class World {
   }
 
   /**
-   * Draws fixed UI elements (Status Bars).
+   * Draws fixed UI elements (status bars, score and time).
    */
   drawStatusBars() {
     this.addToMap(this.statusBar);
@@ -175,6 +298,67 @@ class World {
     if (this.bossFirstContact) {
       this.addToMap(this.bossStatusBar);
     }
+    this.drawScoreDisplay();
+  }
+
+  /**
+   * Draws score and time at the top, or the result panel while the bonus is counted.
+   */
+  drawScoreDisplay() {
+    this.ctx.save();
+    this.ctx.globalAlpha = 1;
+    this.ctx.textAlign = 'center';
+    this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
+    this.ctx.lineWidth = 4;
+    if (this.isCounting) this.drawResultPanel();
+    else if (!gamePaused) this.drawTopValues();
+    this.ctx.restore();
+  }
+
+  /**
+   * Draws the score between health bar and menu button, the time on the other side.
+   */
+  drawTopValues() {
+    this.ctx.font = '28px eastwood, Arial, sans-serif';
+    this.ctx.fillStyle = 'white';
+    this.drawOutlinedText(`${this.score}`, 290, 38);
+    this.drawOutlinedText(this.formatPlayTime(), 565, 38);
+  }
+
+  /**
+   * Draws the counting result in the middle of the screen.
+   */
+  drawResultPanel() {
+    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    this.ctx.beginPath();
+    this.ctx.roundRect(277, 150, 300, 150, 16);
+    this.ctx.fill();
+    this.ctx.fillStyle = 'white';
+    this.ctx.font = '28px eastwood, Arial, sans-serif';
+    this.drawOutlinedText(this.formatPlayTime(), 427, 205);
+    this.ctx.font = '52px eastwood, Arial, sans-serif';
+    this.drawOutlinedText(`${this.score}`, 427, 270);
+  }
+
+  /**
+   * Draws a text with a dark outline so it stays readable on every background.
+   * @param {string} displayText - Text to draw.
+   * @param {number} positionX - Left position on the canvas.
+   * @param {number} positionY - Baseline position on the canvas.
+   */
+  drawOutlinedText(displayText, positionX, positionY) {
+    this.ctx.strokeText(displayText, positionX, positionY);
+    this.ctx.fillText(displayText, positionX, positionY);
+  }
+
+  /**
+   * Formats the played time as minutes:seconds, e.g. 1:05.
+   * @returns {string} The formatted time.
+   */
+  formatPlayTime() {
+    let playedSeconds = Math.floor(this.playTime / 1000);
+    let secondsPart = String(playedSeconds % 60).padStart(2, '0');
+    return `${Math.floor(playedSeconds / 60)}:${secondsPart}`;
   }
 
   /**
@@ -296,8 +480,7 @@ class World {
       enemy.speed = 0; 
     });
     if (sounds.WIN) sounds.WIN.play();
-    document.getElementById('winScreen').classList.remove('d-none');
-    document.getElementById('menu').classList.remove('d-none');
+    this.startBonusCount();
   }
 
   /**
@@ -309,8 +492,8 @@ class World {
     gamePaused = true;
     stopSounds();
     if (sounds.LOSE) sounds.LOSE.play();
-    document.getElementById('menu').classList.remove('d-none');
-    document.getElementById('loseScreen').classList.remove('d-none');
+    this.finalSeconds = Math.floor(this.playTime / 1000);
+    this.showEndScreen('loseScreen');
   }
 }
 

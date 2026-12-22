@@ -61,9 +61,10 @@ h1 {
 
 .lyrics {
     box-sizing: border-box;
-    background-color: rgb(53, 16, 4);
+    gap: 24px;
+    background-color: rgba(53, 16, 4, 0.95);
     color: #ffa42f;
-    padding: 80px;
+    padding: 105px 80px 40px;
     text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
     border-radius: 8px;
     font-family: eastwood;
@@ -76,6 +77,13 @@ table {
 
 th {
     font-size: 1.5em;
+}
+
+.lyrics table {
+    width: 45%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.3);
 }
 
 .impressum {
@@ -131,11 +139,10 @@ canvas {
 /* Same look as the menu toggle (gear button) */
 .play-buttons img {
     box-sizing: border-box;
-    width: 60px;
-    height: 60px;
-    padding: 8px;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.35);
+    width: 64px;
+    height: 64px;
+    padding: 12px;
+    background: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.35) 98%, transparent 100%);
     cursor: pointer;
 }
 
@@ -157,11 +164,10 @@ canvas {
 
 .menu img {
     box-sizing: border-box;
-    width: 48px;
-    height: 48px;
-    padding: 8px;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.35);
+    width: 52px;
+    height: 52px;
+    padding: 10px;
+    background: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.35) 98%, transparent 100%);
 }
 
 @media (pointer: coarse) {
@@ -252,9 +258,9 @@ canvas {
     }
 
     .menu img {
-        width: 40px;
-        height: 40px;
-        padding: 6px;
+        width: 46px;
+        height: 46px;
+        padding: 9px;
     }
 
     .play-buttons {
@@ -262,8 +268,9 @@ canvas {
     }
 
     .play-buttons img {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
+        padding: 10px;
     }
 }
 
@@ -329,6 +336,7 @@ canvas {
     .play-buttons img {
         width: 3em;
         height: 3em;
+        padding: 10px;
     }
 }
 
@@ -363,6 +371,82 @@ canvas {
 /* The toggle is only visible while the menu is hidden (= during the game) */
 .menu:not(.d-none) ~ .menu-toggle {
     display: none;
+}
+
+.highscore-board {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    box-sizing: border-box;
+    width: 60%;
+    max-height: 72%;
+    padding: 8px 20px;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    background-color: rgba(53, 16, 4, 0.9);
+    color: #ffa42f;
+    font-family: eastwood, Arial, sans-serif;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.highscore-board h2 {
+    margin: 4px 0;
+}
+
+.highscore-board table {
+    width: 100%;
+    padding-top: 0;
+    border-collapse: collapse;
+}
+
+.highscore-board td,
+.highscore-board th {
+    padding: 2px 6px;
+    font-size: 16px;
+}
+
+.new-entry {
+    background-color: rgba(255, 164, 47, 0.25);
+    color: #ffd700;
+}
+
+.name-dialog {
+    border: none;
+    border-radius: 8px;
+    background-color: rgb(53, 16, 4);
+    color: #ffa42f;
+    font-family: eastwood, Arial, sans-serif;
+    text-align: center;
+}
+
+.name-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.name-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.name-dialog input {
+    padding: 6px 10px;
+    border: 2px solid #ffa42f;
+    border-radius: 6px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.save-button {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ffa42f;
+    color: rgb(53, 16, 4);
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
 }
 
 /* Utility class: must stay at the end of the file so it overrides all single-class rules */

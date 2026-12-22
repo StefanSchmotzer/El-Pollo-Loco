@@ -25,6 +25,7 @@
     <script src="./models/level.class.js"></script>
     <script src="./models/throwable-objects.class.js"></script>
     <script src="./js/game.js"></script>
+    <script src="./js/highscore.js"></script>
     <script src="./levels/level1.js"></script>
 </head>
 <body onload="init()" onclick="hide()">
@@ -61,6 +62,21 @@
       <div id="loseScreen" class="lose-screen d-none">
         <img src="assets/img/You won, you lost/loser.png" alt="" />
       </div>
+      <dialog class="name-dialog" id="name-dialog" onclick="event.stopPropagation()">
+        <form onsubmit="submitHighscore(event)">
+          <h2>New highscore!</h2>
+          <label for="player-name">Your name</label>
+          <input id="player-name" maxlength="12" autocomplete="off" />
+          <button class="save-button" type="submit">Save</button>
+        </form>
+      </dialog>
+      <section class="highscore-board d-none" id="highscore-board">
+        <h2>Top 10</h2>
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Time</th></tr></thead>
+          <tbody id="highscore-rows"></tbody>
+        </table>
+      </section>
       <div id="lyrics" class="lyrics d-none">
         <table>
           <tr>
@@ -95,6 +111,17 @@
             <td>F</td>
             <td>Fullscreen</td>
           </tr>
+        </table>
+        <table>
+          <tr>
+            <th colspan="2">Points</th>
+          </tr>
+          <tr><td>Coin</td><td>10</td></tr>
+          <tr><td>Chick</td><td>15</td></tr>
+          <tr><td>Chicken</td><td>20</td></tr>
+          <tr><td>Bottle hits boss</td><td>5</td></tr>
+          <tr><td>Boss defeated</td><td>100</td></tr>
+          <tr><td>Time bonus</td><td>500 − 2 per second</td></tr>
         </table>
       </div>
       <div class="menu" id="menu">
