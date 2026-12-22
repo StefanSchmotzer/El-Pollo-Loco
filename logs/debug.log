@@ -107,3 +107,10 @@
 2026-12-22  Touch-Buttons rasten bei langem Druck nicht mehr ein
 - js/game.js: bindTouchEvents() aufgeteilt in bindTouchButton() und setTouchKey(); touchcancel lässt die Taste los, Kontextmenü blockiert
 - style.css: .play-buttons img mit -webkit-touch-callout, -webkit-user-drag, user-select und touch-action none
+
+2026-12-22  Aufräumen: doppelte Listener, splice in forEach, Speicherlecks
+- js/game.js: neue Funktion updateSoundButton(); toggleSound() ruft sie statt init() auf (Touch-Buttons wurden sonst bei jedem Sound-Umschalten neu gebunden)
+- models/collision-manager.class.js: Münzen und Flaschen per filter statt splice in forEach; neue Methoden collectCoin(), canPickBottle(), pickBottle()
+- models/collision-manager.class.js: Tasks eingesammelter Münzen und getöteter Gegner werden entfernt
+- models/throwable-objects.class.js: isFinished, Tasks der Flasche nach dem Splash entfernt
+- models/world.class.js: removeFinishedBottles() entfernt fertige Flaschen aus throwableObjects

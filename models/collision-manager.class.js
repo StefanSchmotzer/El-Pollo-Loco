@@ -121,6 +121,7 @@ class CollisionManager {
     setTimeout(() => {
       let index = this.world.level.enemies.indexOf(enemy);
       if (index > -1) this.world.level.enemies.splice(index, 1);
+      removeTasksOfObject(enemy);
     }, 500);
   }
 
@@ -139,35 +140,53 @@ class CollisionManager {
   }
 
   /**
-   * Checks for coin collection.
-   * @private
+   * Collects every coin the character touches and keeps the others.
    */
   checkCoinCollisions() {
-    this.world.level.coins.forEach((coin, index) => {
-      if (this.world.character.isColliding(coin)) {
-        this.world.character.collectCoin();
-        sounds.COIN.play();
-        this.world.addPoints(SCORE_POINTS.coin);
-        this.world.coinsStatusBar.setPercentage(this.world.character.coinsCount);
-        this.world.level.coins.splice(index, 1);
-      }
+    this.world.level.coins = this.world.level.coins.filter((coin) => {
+      if (!this.world.character.isColliding(coin)) return true;
+      this.collectCoin(coin);
+      return false;
     });
   }
 
   /**
-   * Checks for bottle pickup.
-   * @private
+   * Adds a coin to the character, plays the sound and updates score and status bar.
+   * @param {Coins} coin - The collected coin.
+   */
+  collectCoin(coin) {
+    removeTasksOfObject(coin);
+    this.world.character.collectCoin();
+    sounds.COIN.play();
+    this.world.addPoints(SCORE_POINTS.coin);
+    this.world.coinsStatusBar.setPercentage(this.world.character.coinsCount);
+  }
+
+  /**
+   * Picks up every bottle the character touches, as long as there is room.
    */
   checkPickBottle() {
-    this.world.level.bottles.forEach((bottle, index) => {
-      if (this.world.character.isColliding(bottle)) {
-        if (this.world.character.bottleCount < 100) {
-          this.world.character.collectBottle();
-          this.world.level.bottles.splice(index, 1);
-          this.world.bottleStatusBar.setPercentage(this.world.character.bottleCount);
-          sounds.BOTTLE.play();
-        }
-      }
+    this.world.level.bottles = this.world.level.bottles.filter((bottle) => {
+      if (!this.canPickBottle(bottle)) return true;
+      this.pickBottle();
+      return false;
     });
+  }
+
+  /**
+   * @param {Bottle} bottle - A bottle lying in the level.
+   * @returns {boolean} True if the character touches it and can carry more.
+   */
+  canPickBottle(bottle) {
+    return this.world.character.isColliding(bottle) && this.world.character.bottleCount < 100;
+  }
+
+  /**
+   * Adds a bottle to the character, updates the status bar and plays the sound.
+   */
+  pickBottle() {
+    this.world.character.collectBottle();
+    this.world.bottleStatusBar.setPercentage(this.world.character.bottleCount);
+    sounds.BOTTLE.play();
   }
 }

@@ -85,12 +85,18 @@ window.addEventListener("keyup", (e) => {
  * Initializes UI state and binds mobile touch controls.
  */
 function init() {
-  const musicBtn = document.getElementById("music");
-  if (musicBtn) {
-    musicBtn.classList.toggle("music-on", music);
-    musicBtn.classList.toggle("music-off", !music);
-  }
+  updateSoundButton();
   bindTouchEvents();
+}
+
+/**
+ * Shows the sound icon that matches the current sound setting.
+ */
+function updateSoundButton() {
+  const SOUND_BUTTON = document.getElementById("music");
+  if (!SOUND_BUTTON) return;
+  SOUND_BUTTON.classList.toggle("music-on", music);
+  SOUND_BUTTON.classList.toggle("music-off", !music);
 }
 
 /**
@@ -126,7 +132,7 @@ function toggleSound() {
       : sounds.MUSIC;
     track.play();
   }
-  init();
+  updateSoundButton();
 }
 
 /**

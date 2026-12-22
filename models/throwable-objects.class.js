@@ -6,6 +6,7 @@ class ThrowableObject extends MovableObject {
   height = 80;
   width = 80;
   hasSplashed = false;
+  isFinished = false;
   groundY = 360;
 
   IMAGES_BOTTLE = [
@@ -134,6 +135,8 @@ class ThrowableObject extends MovableObject {
     if (this.splashFrameCount >= this.IMAGES_SPLASH.length) {
       clearInterval(this.splashInterval);
       this.opacity = 0;
+      this.isFinished = true;
+      removeTasksOfObject(this);
     }
   }
 

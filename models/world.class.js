@@ -105,7 +105,15 @@ class World {
       this.checkThrowObject();
       this.checkMeetBoss();
       this.checkGameOver();
+      this.removeFinishedBottles();
     }, 15);
+  }
+
+  /**
+   * Removes bottles whose splash animation has ended.
+   */
+  removeFinishedBottles() {
+    this.throwableObjects = this.throwableObjects.filter((bottle) => !bottle.isFinished);
   }
 
   /**
