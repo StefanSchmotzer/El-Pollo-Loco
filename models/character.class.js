@@ -206,10 +206,11 @@ class Character extends MovableObject {
     }
     
     /**
-     * Applies damage logic and knockback if still alive.
+     * Applies damage, plays the hurt sound and knockback if still alive.
      */
     hit() {
         super.hit();
+        sounds.HURT.play();
         this.resetIdleTimer();
         if (this.world?.statusBar) {
             this.world.statusBar.setPercentage(this.energy);

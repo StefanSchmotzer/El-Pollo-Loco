@@ -88,7 +88,6 @@ class MovableObject extends DrawableObject {
    * Reduces energy and updates the last hit timestamp.
    */
   hit() {
-    if (sounds.HURT) sounds.HURT.play();
     this.energy -= 10;
     if (this.energy < 0) {
       this.energy = 0;

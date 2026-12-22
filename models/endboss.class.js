@@ -75,6 +75,14 @@ class Boss extends MovableObject {
   }
 
   /**
+   * Reduces the boss energy and plays the boss hurt sound.
+   */
+  hit() {
+    super.hit();
+    sounds.BOSS_HURT.play();
+  }
+
+  /**
    * Starts the main animation and behavior loop.
    */
   animate() {

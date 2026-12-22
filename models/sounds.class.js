@@ -48,6 +48,7 @@ class Sounds {
     this.THROW = new Sound('assets/audio/throw_bottle.mp3', 1, false);
     this.SPLASH = new Sound('assets/audio/844636__set214__glass-shatter.wav', 1, false);
     this.HURT = new Sound('assets/audio/hurt.mp3', 1, false);
+    this.BOSS_HURT = new Sound('assets/audio/boss-hurt.mp3', 1, false);
     this.DEAD = new Sound('assets/audio/enemy-hurt.mp3', 1, false);
     this.COIN = new Sound('assets/audio/coin.mp3', 0.1, false);
     this.MUSIC = new Sound('assets/audio/pwlpl-moonlit-dreamy-ranchera-ballad-slow-68-mariachi-romance-596244.mp3', 0.2, true);
