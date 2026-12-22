@@ -136,3 +136,14 @@
 
 2026-12-22  Nur sichtbare Objekte zeichnen
 - models/world.class.js: neue Methode isOnScreen(); drawWithModifier() und addObjectsToMap() überspringen Objekte außerhalb des Canvas
+
+2026-12-22  iPhone Web-App und neues Favicon
+- manifest.json (neu): Name, standalone, Querformat, Farben, Icons 180/512
+- assets/icons: favicon-chicken.png (Hähnchen aus Download), app-icon-180.png und app-icon-512.png mit orangem Hintergrund
+- index.html: Favicon auf favicon-chicken.png, Manifest, apple-touch-icon und Web-App-Meta-Tags; Fullscreen-Button bekommt id fullscreen-button
+- js/game.js: neue Funktion hideUnsupportedFullscreen() in init(), blendet den Fullscreen-Button ohne Fullscreen-Unterstützung aus
+
+2026-12-22  Größere Touch-Buttons auf dem Handy
+- style.css: .action-buttons gap 15px -> 32px
+- style.css: Handy-Querformat .play-buttons padding 8px 16px, img 64px mit padding 12px
+- style.css: Block mit width/height 3em entfernt (war an die Schriftgröße gekoppelt und dadurch zu klein)
