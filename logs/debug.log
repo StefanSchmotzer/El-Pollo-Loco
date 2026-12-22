@@ -29,3 +29,12 @@
 - js/game.js: stopCurrentGame() stoppt Zeichnen, Tasks, Sounds und setzt Tastatur zurück
 - js/game.js: startGame() ruft stopCurrentGame() auf (keine parallelen Draw-Loops mehr), removeTasksOfObject(world) entfernt
 - js/game.js: goHome() ohne location.reload(), neue Funktion showStartScreen()
+
+2026-12-22  Gravity-Bug beim Start behoben
+- js/game.js: resetGameState() leert gameTasks nicht mehr (löschte Gravity von Boss und Küken nach initLevel())
+- models/endboss.class.js, coins.class.js, cloud.class.js: animate() nicht mehr im Konstruktor, nur noch in world.startGame() (sonst doppelte Tasks)
+- models/endboss.class.js: groundLevel 40 -> 50 passend zu isAboveGround() (Boss würde sonst zittern)
+
+2026-12-22  Küken hüpfen nicht mehr, Pepe startet am Boden
+- models/chickensmall.class.js: Hüpf-Task und handleJumpLogic() entfernt, applyGravity() entfernt (ohne Hüpfen unnötig)
+- models/character.class.js: Start-y 20 -> 130 (= groundLevel), Pepe fällt beim Start nicht mehr

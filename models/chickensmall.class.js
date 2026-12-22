@@ -1,5 +1,5 @@
 /**
- * Represents a small chicken (chicks = Chickensmall) enemy that can occasionally jump.
+ * Represents a small chicken (chicks = Chickensmall) enemy.
  * @extends MovableObject
  */
 class Chickensmall extends MovableObject {
@@ -25,15 +25,13 @@ class Chickensmall extends MovableObject {
     this.isDead = false;
     this.x = x;
     this.speed = 0.05 + Math.random() * 0.75;
-    this.applyGravity();
   }
 
   /**
-   * Initializes behavior loops: movement, jumping, and animations.
+   * Initializes behavior loops: movement and animations.
    */
   animate() {
     addGameTask(this, () => this.handleMovement(), 1000 / 60);
-    addGameTask(this, () => this.handleJumpLogic(), 1000);
     addGameTask(this, () => this.handleVisuals(), 120);
   }
 
@@ -45,17 +43,6 @@ class Chickensmall extends MovableObject {
       this.moveLeft();
       if (this.x < -200) {
         this.x = 3000 + Math.random() * 100;
-      }
-    }
-  }
-
-  /**
-   * Handles random jumping behavior if on the ground.
-   */
-  handleJumpLogic() {
-    if (!this.isDead && !this.isAboveGround()) {
-      if (Math.random() > 0.7) {
-        this.speedY = 10 + Math.random() * 2;
       }
     }
   }

@@ -25,7 +25,6 @@ class Cloud extends MovableObject {
     this.speedModifier = speedModifier || 0.25;
     /** @type {number} */
     this.speed = 0.15 + Math.random() * 0.25;
-    this.animate();
   }
 
   /**

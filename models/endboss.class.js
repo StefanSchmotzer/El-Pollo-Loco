@@ -13,7 +13,7 @@ class Boss extends MovableObject {
   offset = { top: 60, bottom: 80, left: 60, right: 60 };
   stateTimer = 0;
   currentMode = "NONE";
-  groundLevel = 40;
+  groundLevel = 50;
   isRetreating = false;
 
   IMAGES_BOSS_WALK = ["assets/img/4_enemie_boss_chicken/1_walk/G1.png", 
@@ -61,7 +61,6 @@ class Boss extends MovableObject {
     this.loadBossImages();
     this.loadImage(this.IMAGES_BOSS_ALERT[0]);
     this.applyGravity();
-    this.animate();
   }
 
   /**

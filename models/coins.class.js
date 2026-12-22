@@ -37,7 +37,6 @@ class Coins extends MovableObject {
     this.x = x;
     this.y = y;
     this.currentImage = Math.floor(Math.random() * this.IMAGES_COINS.length);
-    this.animate();
   }
 
   /**

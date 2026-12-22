@@ -7,7 +7,7 @@ class Character extends MovableObject {
     x = 50;
 
     /** @type {number} */
-    y = 20;
+    y = 130;
 
     /** @type {number} */
     height = 300;

@@ -247,7 +247,6 @@ function hideAllOverlays() {
  */
 function resetGameState() {
   gamePaused = false;
-  gameTasks = [];
 }
 
 /**
