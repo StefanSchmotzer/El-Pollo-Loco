@@ -1,0 +1,20 @@
+2026-12-22  Mobile-Ansicht: Spielfenster passt sich an Breite UND Höhe an
+- style.css: .game nutzt width: min(854px, 100vw, calc((100dvh - 150px) * 854 / 480)) + aspect-ratio 854/480
+- style.css: canvas, .start-screen, .lyrics füllen 100 % von .game (feste 854x480 bei .start-screen/.lyrics entfernt)
+- style.css: widersprüchliche Media Queries (max-width 854, max-height 480, max-height 320) entfernt
+- style.css: bei max-height 670px volle Höhe für .game (h1 ausgeblendet)
+- style.css: Breitenregeln im Landscape-Block (max-width 854) entfernt, .menu/.play-buttons bleiben
+- style.css: image-rendering pixelated entfernt (Grafiken wurden beim Skalieren pixelig)
+
+2026-12-22  Menü blieb im Spiel sichtbar
+- style.css: .d-none ans Dateiende verschoben (wurde vorher von .menu { display: flex } überschrieben)
+
+2026-12-22  Zahnrad-Button öffnet das Menü im Spiel
+- index.html: Button #menu-toggle (Icon setting.png) nach #menu, Play-Button ruft playOrResume() auf
+- style.css: .menu-toggle oben mittig, per CSS nur sichtbar, solange das Menü ausgeblendet ist
+- js/game.js: menuOpenInGame, toggleGameMenu() (Menü + Pause), playOrResume() (fortsetzen statt Neustart)
+
+2026-12-22  Touch-Buttons nach außen, Sprung/Wurf getauscht, Styling wie Zahnrad
+- style.css: .play-buttons justify-content space-between, padding 10px 12px (Landscape 8px 8px)
+- style.css: .play-buttons img mit rundem halbtransparentem Hintergrund wie .menu-toggle
+- index.html: btnThrow vor btnJump (Sprung sitzt jetzt ganz außen rechts)

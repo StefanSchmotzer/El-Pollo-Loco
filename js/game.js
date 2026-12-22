@@ -37,6 +37,9 @@ let gameRunning = false;
 /** @type {boolean} Indicates whether music is enabled */
 let music = localStorage.getItem("music") === "true";
 
+/** @type {boolean} Indicates whether the menu was opened during a running game */
+let menuOpenInGame = false;
+
 /**
  * Global keydown listener.
  * Prevents repeated triggers while a key is held.
@@ -279,6 +282,23 @@ function togglePause() {
   document
     .getElementById("btnPause")
     ?.classList.toggle("gamePaused", gamePaused);
+}
+
+/**
+ * Opens or closes the menu during a running game and pauses / resumes it.
+ */
+function toggleGameMenu() {
+  menuOpenInGame = !menuOpenInGame;
+  document.getElementById("menu").classList.toggle("d-none", !menuOpenInGame);
+  if (gamePaused !== menuOpenInGame) togglePause();
+}
+
+/**
+ * Resumes the game if the menu was opened in game, otherwise starts a new game.
+ */
+function playOrResume() {
+  if (menuOpenInGame) toggleGameMenu();
+  else startGame();
 }
 
 /**

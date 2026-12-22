@@ -98,7 +98,7 @@
         </table>
       </div>
       <div class="menu" id="menu">
-        <div class="button-item" onclick="startGame(), event.stopImmediatePropagation()">
+        <div class="button-item" onclick="playOrResume(), event.stopImmediatePropagation()">
           <img class="button" src="./assets/icons/play.png" alt="Play"/>
           <span>Play</span>
         </div>
@@ -119,6 +119,10 @@
           <span>Fullscreen</span>
         </div>
       </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu"
+        onclick="toggleGameMenu(), event.stopPropagation()">
+        <img src="./assets/icons/setting.png" alt="" />
+      </button>
       <div class="play-buttons d-none" id="playButtons" onclick="event.stopPropagation()">
         <div class="action-buttons">
           <img src="./assets/icons/left.png" id="btnLeft" alt="" />
@@ -128,8 +132,8 @@
           <img id="btnPause" alt="" onclick="togglePause()" />
         </div>
         <div class="action-buttons">
-          <img src="./assets/icons/up.png" id="btnJump" alt="" />
           <img src="assets/icons/throw.png" id="btnThrow" alt="" />
+          <img src="./assets/icons/up.png" id="btnJump" alt="" />
         </div>
       </div>
       <canvas id="canvas" width="854" height="480" onclick="event.stopPropagation()"></canvas>

@@ -42,8 +42,8 @@ h1 {
 
 .game {
     position: relative;
-    max-width: 854px;
-    width: 100%;
+    width: min(854px, 100vw, calc((100dvh - 150px) * 854 / 480));
+    aspect-ratio: 854 / 480;
     border-radius: 8px;
     display: flex;
     box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
@@ -55,8 +55,6 @@ h1 {
     position: absolute;
     top: 0;
     left: 0;
-    height: 480px;
-    width: 854px;
     display: flex;
     justify-content: center;
 }
@@ -103,19 +101,19 @@ th {
     border-radius: 8px;
 }
 
-canvas {
+canvas,
+.start-screen,
+.lyrics {
     width: 100%;
-    height: auto;
+    height: 100%;
+}
+
+canvas {
     display: block;
     border: 8px;
     border-radius: 8px;
     background-color: black;
     box-shadow: 1px 1px 16px rgb(0, 0, 0);
-    image-rendering: optimizeSpeed;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: pixelated;
-    -ms-interpolation-mode: nearest-neighbor;
 }
 
 .play-buttons {
@@ -123,17 +121,22 @@ canvas {
     width: 100%;
     box-sizing: border-box;
     display: none;
-    justify-content: space-around;
+    justify-content: space-between;
     left: 0;
     right: 0;
-    padding: 10px 25px;
+    padding: 10px 12px;
     bottom: 0;
 }
 
+/* Same look as the menu toggle (gear button) */
 .play-buttons img {
+    box-sizing: border-box;
     width: 60px;
     height: 60px;
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+    padding: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
 }
 
 .action-buttons {
@@ -153,42 +156,14 @@ canvas {
     }
 }
 
-@media only screen and (max-width: 854px) {
-
-    canvas,
-    .start-screen,
-    .lyrics,
-    .game {
-        width: 100vw;
-        height: auto;
-        aspect-ratio: 854 / 480;
-    }
-}
-
-@media only screen and (max-height: 480px) {
-
-    canvas,
-    .start-screen,
-    .lyrics,
-    .game {
-        width: auto;
-        aspect-ratio: 854 / 480;
-    }
-}
-
-@media (max-height: 320px) and (max-width: 480px) {
-
-    canvas,
-    .start-screen,
-    .lyrics,
-    .game {
-        width: 100dvw;
-    }
-}
-
+/* h1 is hidden below 670px height, so the game may use the full height */
 @media (max-height: 670px) {
     h1 {
         display: none;
+    }
+
+    .game {
+        width: min(854px, 100vw, calc(100dvh * 854 / 480));
     }
 }
 
@@ -252,19 +227,6 @@ canvas {
         display: none;
     }
 
-    .game {
-        width: 100%;
-        max-width: none;
-    }
-
-    canvas,
-    .start-screen,
-    .lyrics {
-        width: 100%;
-        height: auto;
-        aspect-ratio:  854 / 480;
-    }
-
     .menu {
         top: 10px;
         width: 300px;
@@ -276,17 +238,13 @@ canvas {
     }
 
     .play-buttons {
-        padding: 8px 15px;
+        padding: 8px 8px;
     }
 
     .play-buttons img {
         width: 48px;
         height: 48px;
     }
-}
-
-.d-none {
-    display: none;
 }
 
 .menu {
@@ -376,4 +334,34 @@ canvas {
 
 #btnPause.gamePaused {
     content: url(./assets/icons/play.png);
+}
+
+.menu-toggle {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    transform: translateX(-50%);
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+.menu-toggle img {
+    width: 100%;
+    height: 100%;
+}
+
+/* The toggle is only visible while the menu is hidden (= during the game) */
+.menu:not(.d-none) ~ .menu-toggle {
+    display: none;
+}
+
+/* Utility class: must stay at the end of the file so it overrides all single-class rules */
+.d-none {
+    display: none;
 }
