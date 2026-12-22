@@ -133,3 +133,6 @@
 - style.css: text-transform uppercase für .button-item span, .highscore-board und .name-dialog
 - style.css: .menu 480px -> 560px (Großbuchstaben brauchen mehr Platz), .name-dialog input mit font-family inherit und uppercase
 - style.css: .save-button text-transform uppercase
+
+2026-12-22  Nur sichtbare Objekte zeichnen
+- models/world.class.js: neue Methode isOnScreen(); drawWithModifier() und addObjectsToMap() überspringen Objekte außerhalb des Canvas

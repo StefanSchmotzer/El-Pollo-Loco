@@ -384,6 +384,7 @@ class World {
    * @param {number} modifier 
    */
   drawWithModifier(obj, modifier) {
+    if (!this.isOnScreen(obj, this.camera_x * modifier)) return;
     this.ctx.translate(this.camera_x * modifier, 0);
     this.addToMap(obj);
     this.ctx.translate(-this.camera_x * modifier, 0);
@@ -395,8 +396,19 @@ class World {
    */
   addObjectsToMap(objects) {
     objects.forEach((object) => {
-      this.addToMap(object);
+      if (this.isOnScreen(object, this.camera_x)) this.addToMap(object);
     });
+  }
+
+  /**
+   * Checks if an object is at least partly inside the visible canvas.
+   * @param {DrawableObject} object - Object to check.
+   * @param {number} offsetX - Horizontal camera offset used for this object.
+   * @returns {boolean}
+   */
+  isOnScreen(object, offsetX) {
+    let screenX = object.x + offsetX;
+    return screenX + object.width > 0 && screenX < this.canvas.width;
   }
 
   /**
