@@ -147,3 +147,6 @@
 - style.css: .action-buttons gap 15px -> 32px
 - style.css: Handy-Querformat .play-buttons padding 8px 16px, img 64px mit padding 12px
 - style.css: Block mit width/height 3em entfernt (war an die Schriftgröße gekoppelt und dadurch zu klein)
+
+2026-12-22  .htaccess für Hetzner
+- .htaccess (neu): Cache-Control no-cache für html/js/css/json, max-age 7 Tage für Bilder und Sounds (nur mit mod_headers)
