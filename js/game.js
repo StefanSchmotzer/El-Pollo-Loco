@@ -159,21 +159,46 @@ function toggleFullscreen() {
   }
 }
 
-/**
- * Global game engine loop.
- * Executes registered tasks at their defined intervals.
- */
-setInterval(() => {
-  if (gamePaused) return;
+/** @type {number} Duration of one logic step in milliseconds (60 steps per second) */
+const STEP_DURATION = 1000 / 60;
+/** @type {number} Frames may be up to 2 ms early and still run a step; smooths out frame jitter */
+const STEP_TOLERANCE = 2;
+/** @type {number} Game time in milliseconds; only advances while the game runs */
+let gameTime = 0;
+/** @type {number} Timestamp of the last animation frame */
+let lastFrameTime = 0;
+/** @type {number} Real time that has not been turned into logic steps yet */
+let stepAccumulator = 0;
 
+/**
+ * Global engine loop, driven by requestAnimationFrame like the drawing.
+ * Runs the game logic in fixed steps, so the game runs equally fast and smooth on 60 Hz and 120 Hz displays.
+ * @param {number} frameTime - Timestamp from requestAnimationFrame.
+ */
+function runEngineFrame(frameTime) {
+  const FRAME_DELTA = Math.min(frameTime - lastFrameTime, 250);
+  lastFrameTime = frameTime;
+  stepAccumulator = gamePaused ? 0 : stepAccumulator + FRAME_DELTA;
+  while (!gamePaused && stepAccumulator >= STEP_DURATION - STEP_TOLERANCE) {
+    stepAccumulator -= STEP_DURATION;
+    runGameStep();
+  }
+  requestAnimationFrame(runEngineFrame);
+}
+
+/**
+ * Runs one logic step: advances the game time and runs every task that is due.
+ */
+function runGameStep() {
+  gameTime += STEP_DURATION;
   gameTasks.forEach((task) => {
-    const now = performance.now();
-    if (now - task.lastRun >= task.interval) {
-      task.action();
-      task.lastRun = now;
-    }
+    if (gameTime - task.lastRun < task.interval) return;
+    task.action();
+    task.lastRun = gameTime;
   });
-}, 1000 / 60);
+}
+
+requestAnimationFrame(runEngineFrame);
 
 /**
  * Registers a recurring task in the game engine.
