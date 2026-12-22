@@ -6,6 +6,7 @@ class ThrowableObject extends MovableObject {
   height = 80;
   width = 80;
   hasSplashed = false;
+  groundY = 360;
 
   IMAGES_BOTTLE = [
     "assets/img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png",
@@ -70,7 +71,17 @@ class ThrowableObject extends MovableObject {
       this.lastX = this.x;
       this.lastY = this.y;
       this.x += this.otherDirection ? -15 : 15;
+      this.checkGroundHit();
     }, 15);
+  }
+
+  /**
+   * Lets the bottle burst when it reaches the ground.
+   */
+  checkGroundHit() {
+    if (this.y < this.groundY) return;
+    this.y = this.groundY;
+    this.splash();
   }
 
   /**
@@ -98,6 +109,7 @@ class ThrowableObject extends MovableObject {
   stopFlightLogic() {
     if (sounds.SPLASH) sounds.SPLASH.play();
     this.speedY = 0;
+    this.acceleration = 0;
     clearInterval(this.accelerationInterval);
     clearInterval(this.rotationInterval);
   }

@@ -42,3 +42,10 @@
 2026-12-22  .gitignore angelegt, unnötige Asset-Dateien aus Git entfernt
 - .gitignore: ignoriert assets/img/1_editables/, *.ai, *.zip, *.gif sowie Thumbs.db, desktop.ini, .DS_Store
 - git rm --cached: 22 Dateien (9 .ai, 12 Muster-.gif, 1 Font-.zip) aus dem Repo genommen, lokal weiterhin vorhanden
+
+2026-12-22  Flasche zerbricht am Boden, Pepe schnarcht
+- models/throwable-objects.class.js: groundY = 360, neue Methode checkGroundHit() -> splash() beim Bodenkontakt
+- models/throwable-objects.class.js: stopFlightLogic() setzt acceleration = 0 (Splash sinkt nicht mehr nach unten)
+- assets/audio/snoring.mp3: aus Freesound 768329 (wanaki, frei nutzbar) gekürzt auf 0,5-18,2 s, MP3 96 kbit/s mono (~210 KB)
+- models/sounds.class.js: Sounds.SNORE als loopender Sound (Lautstärke 0.5)
+- models/character.class.js: playIdleAnimations() schnarcht bei Long-Idle, resetIdleTimer() stoppt Schnarchen

@@ -57,6 +57,7 @@ class Sounds {
     this.CHICK_DEAD = new Sound('assets/audio/chicken-dead.mp3', 0.3, false);
     this.WIN = new Sound('assets/audio/win.mp3', 0.8, false);
     this.LOSE = new Sound('assets/audio/lose.mp3', 1, false);
+    this.SNORE = new Sound('assets/audio/snoring.mp3', 0.5, true);
   }
 
   /**

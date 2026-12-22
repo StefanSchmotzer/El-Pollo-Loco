@@ -197,10 +197,12 @@ class Character extends MovableObject {
     
     /**
      * Plays idle or long idle animations depending on inactivity duration.
+     * Pepe snores while the long idle animation runs.
      */
     playIdleAnimations() {
-        const timer = Date.now() - this.lastKeyPress;
-        this.playAnimation(timer > 10000 ? this.IMAGES_LONG_IDLE : this.IMAGES_IDLE, 5);
+        let isSleeping = Date.now() - this.lastKeyPress > 10000;
+        this.playAnimation(isSleeping ? this.IMAGES_LONG_IDLE : this.IMAGES_IDLE, 5);
+        if (isSleeping) sounds.SNORE.play();
     }
     
     /**
@@ -336,9 +338,10 @@ class Character extends MovableObject {
     }
     
     /**
-     * Resets the idle timer.
+     * Resets the idle timer and wakes Pepe up.
      */
     resetIdleTimer() {
         this.lastKeyPress = Date.now();
+        sounds.SNORE.stop();
     }
 }
