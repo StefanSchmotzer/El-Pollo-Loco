@@ -144,6 +144,26 @@ canvas {
     gap: 15px;
 }
 
+.menu {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    width: 400px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu img {
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    padding: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
 @media (pointer: coarse) {
     .play-buttons {
         display: flex;
@@ -229,12 +249,12 @@ canvas {
 
     .menu {
         top: 10px;
-        width: 300px;
     }
 
     .menu img {
-        width: 32px;
-        height: 32px;
+        width: 40px;
+        height: 40px;
+        padding: 6px;
     }
 
     .play-buttons {
@@ -245,22 +265,6 @@ canvas {
         width: 48px;
         height: 48px;
     }
-}
-
-.menu {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    width: 400px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.menu img {
-    width: 40px;
-    height: 40px;
 }
 
 .button-item,
@@ -347,7 +351,7 @@ canvas {
     transform: translateX(-50%);
     border: none;
     border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.35);
+    background-color: transparent;
     cursor: pointer;
 }
 

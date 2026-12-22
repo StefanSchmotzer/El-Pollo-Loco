@@ -49,3 +49,16 @@
 - assets/audio/snoring.mp3: aus Freesound 768329 (wanaki, frei nutzbar) gekürzt auf 0,5-18,2 s, MP3 96 kbit/s mono (~210 KB)
 - models/sounds.class.js: Sounds.SNORE als loopender Sound (Lautstärke 0.5)
 - models/character.class.js: playIdleAnimations() schnarcht bei Long-Idle, resetIdleTimer() stoppt Schnarchen
+
+2026-12-22  Boss hat eigenen Hurt-Sound
+- assets/audio/boss-hurt.mp3: aus hurt.ogg (Freesound, frei nutzbar) nach MP3 128 kbit/s umgewandelt
+- models/sounds.class.js: neuer Sound BOSS_HURT
+- models/movable-object.class.js: hit() spielt keinen Sound mehr (galt für alle Objekte)
+- models/character.class.js: hit() spielt sounds.HURT
+- models/endboss.class.js: neue Methode hit() spielt sounds.BOSS_HURT
+
+2026-12-22  Menü-Buttons im Stil der Touch-Buttons, Zahnrad ohne Hintergrund
+- style.css: .menu img rund mit halbtransparentem Hintergrund (48px, padding 8px), mobil 40px/padding 6px
+- style.css: Basisregeln .menu und .menu img vor die Media-Queries verschoben (Mobile-Regeln wurden bisher überschrieben)
+- style.css: .menu-toggle background-color transparent
+- style.css: width 300px aus der Mobile-Media-Query für .menu entfernt (Beschriftungen überlappten)
