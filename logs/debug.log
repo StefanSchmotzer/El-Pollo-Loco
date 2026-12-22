@@ -38,3 +38,7 @@
 2026-12-22  Küken hüpfen nicht mehr, Pepe startet am Boden
 - models/chickensmall.class.js: Hüpf-Task und handleJumpLogic() entfernt, applyGravity() entfernt (ohne Hüpfen unnötig)
 - models/character.class.js: Start-y 20 -> 130 (= groundLevel), Pepe fällt beim Start nicht mehr
+
+2026-12-22  .gitignore angelegt, unnötige Asset-Dateien aus Git entfernt
+- .gitignore: ignoriert assets/img/1_editables/, *.ai, *.zip, *.gif sowie Thumbs.db, desktop.ini, .DS_Store
+- git rm --cached: 22 Dateien (9 .ai, 12 Muster-.gif, 1 Font-.zip) aus dem Repo genommen, lokal weiterhin vorhanden
