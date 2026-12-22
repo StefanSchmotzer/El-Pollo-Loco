@@ -28,25 +28,29 @@ class MovableObject extends DrawableObject {
     right: 0,
   };
 
+  /** @type {number} - Bottom edge of the hitbox before the last gravity step. */
+  previousBottom = 0;
+
   /**
    * Applies constant downward force to the object if it is not on the ground.
    */
   applyGravity() {
-    addGameTask(
-      this,
-      () => {
-        if (this.isAboveGround() || this.speedY > 0 || this.energy <= 0) {
-          this.y -= this.speedY;
-          this.speedY -= this.acceleration;
-        } else {
-          if (!(this instanceof ThrowableObject)) {
-            this.y = this.groundLevel;
-            this.speedY = 0;
-          }
-        }
-      },
-      15,
-    );
+    addGameTask(this, () => this.updateGravity(), 15);
+  }
+
+  /**
+   * Moves the object vertically for one tick and stops it on the ground.
+   * Stores the previous bottom edge for the stomp detection.
+   */
+  updateGravity() {
+    this.previousBottom = this.y + this.height - this.offset.bottom;
+    if (this.isAboveGround() || this.speedY > 0 || this.energy <= 0) {
+      this.y -= this.speedY;
+      this.speedY -= this.acceleration;
+    } else if (!(this instanceof ThrowableObject)) {
+      this.y = this.groundLevel;
+      this.speedY = 0;
+    }
   }
 
   /**

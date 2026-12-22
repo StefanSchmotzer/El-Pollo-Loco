@@ -74,19 +74,30 @@ class CollisionManager {
 
   /**
    * Handles character jumping on or running into standard enemies.
-   * @param {Chicken|Chickensmall} enemy 
+   * @param {Chicken|Chickensmall} enemy
    * @private
    */
   handleChickenCollision(enemy) {
-    const char = this.world.character;
-    if (char.isAboveGround() && char.speedY <= 0 && !enemy.isDead) {
+    if (enemy.isDead) return;
+    let playerCharacter = this.world.character;
+    if (this.isStomp(enemy)) {
       this.executeEnemyKill(enemy, true);
-    } else if (!enemy.isDead && !char.isAboveGround()) {
-      if (!char.isHurt() && !char.isDead()) {
-        char.hit();
-        this.world.statusBar.setPercentage(char.energy);
-      }
+    } else if (!playerCharacter.isHurt() && !playerCharacter.isDead()) {
+      playerCharacter.hit();
+      this.world.statusBar.setPercentage(playerCharacter.energy);
     }
+  }
+
+  /**
+   * A stomp only counts if the character is falling and was above the enemy
+   * in the previous tick. Touching the enemy from the side does not kill it.
+   * @param {Chicken|Chickensmall} enemy
+   * @returns {boolean}
+   */
+  isStomp(enemy) {
+    let playerCharacter = this.world.character;
+    let enemyTop = enemy.y + enemy.offset.top;
+    return playerCharacter.speedY < 0 && playerCharacter.previousBottom <= enemyTop + 10;
   }
 
   /**
