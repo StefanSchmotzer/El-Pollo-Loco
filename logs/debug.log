@@ -124,3 +124,12 @@
 - models/throwable-objects.class.js: Flug, Rotation und Splash als Game-Tasks (moveInFlight()), startFlightMovement()/startRotation() entfernt, Splash zeigt alle 6 Bilder
 - models/character.class.js: Rückstoß über knockbackSteps/knockbackSpeed und updateKnockback() im moving-Task
 - models/collision-manager.class.js: getötete Gegner über addDelayedTask() und removeEnemy() entfernt
+
+2026-12-22  Game-Loop: Logik und Zeichnen im selben Takt
+- js/game.js: setInterval-Engine ersetzt durch runEngineFrame() (requestAnimationFrame) mit festem Zeitschritt STEP_DURATION und runGameStep(); Tasks laufen nach Spielzeit gameTime
+- js/game.js: STEP_TOLERANCE = 2 ms, damit minimale Bildschwankungen bei 60 Hz nicht zu 0- bzw. Doppelschritten führen
+
+2026-12-22  Menü- und Highscore-Texte in Großbuchstaben
+- style.css: text-transform uppercase für .button-item span, .highscore-board und .name-dialog
+- style.css: .menu 480px -> 560px (Großbuchstaben brauchen mehr Platz), .name-dialog input mit font-family inherit und uppercase
+- style.css: .save-button text-transform uppercase

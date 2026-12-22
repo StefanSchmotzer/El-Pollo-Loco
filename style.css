@@ -161,7 +161,7 @@ canvas {
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    width: 480px;
+    width: 560px;
     display: flex;
     justify-content: space-between;
 }
@@ -439,6 +439,8 @@ canvas {
     border-radius: 6px;
     font-size: 18px;
     text-align: center;
+    font-family: inherit;
+    text-transform: uppercase;
 }
 
 .save-button {
@@ -450,6 +452,13 @@ canvas {
     font-family: inherit;
     font-size: 18px;
     cursor: pointer;
+    text-transform: uppercase;
+}
+
+.button-item span,
+.highscore-board,
+.name-dialog {
+    text-transform: uppercase;
 }
 
 /* Utility class: must stay at the end of the file so it overrides all single-class rules */
